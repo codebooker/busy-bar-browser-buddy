@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>BUSY Bar Browser Buddy</title>
+  </head>
+  <body class="settings-page">
+    <header class="app-header sticky-header">
+      <div class="settings-header-inner">
+        <button id="back" class="icon-button back-button" type="button" aria-label="Back to Browser Buddy">←</button>
+        <span class="brand-mark" aria-hidden="true"><i></i><b>BB</b></span>
+        <div class="brand-copy"><small>BUSY BAR</small><h1>Browser Buddy</h1></div>
+        <span id="save-state" class="save-state" role="status" aria-live="polite">READY</span>
+      </div>
+    </header>
+
+    <div class="settings-shell">
+      <nav class="settings-tabs" aria-label="Browser Buddy sections">
+        <button class="active" data-tab="device" type="button"><b>01</b> Home</button>
+        <button data-tab="modules" type="button"><b>02</b> Apps <span id="tab-enabled-count">3</span></button>
+        <button data-tab="studio" type="button"><b>03</b> Scenes</button>
+      </nav>
+
+      <main class="settings-main">
+      <p id="settings-error" class="settings-error" role="alert" hidden></p>
+
+      <div class="settings-panel active" data-panel="device">
+        <section class="buddy-welcome">
+          <div class="welcome-copy">
+            <span class="eyebrow">NO HELPER APP. NO TERMINAL.</span>
+            <h2>Your browser has a new sidekick.</h2>
+            <p>Browser Buddy watches the web apps you choose and puts only the useful moments on your BUSY Bar. When nothing needs you, the normal clock comes back.</p>
+          </div>
+          <div class="welcome-orbit" aria-hidden="true">
+            <span class="orbit-ring"></span><b>BB</b><i></i><i></i><i></i>
+          </div>
+        </section>
+
+        <div class="device-layout">
+          <section class="settings-card device-card">
+            <div class="section-heading">
+              <span class="section-icon device-icon">B</span>
+              <div><h2>Your BUSY Bar</h2><p id="device-summary">Direct local connection</p></div>
+              <span class="connection-chip"><i id="device-dot" class="status-dot"></i><b id="device-chip-text">CHECKING</b></span>
+            </div>
+            <label class="address-label" for="device-url">Device address</label>
+            <div class="connect-row">
+              <input id="device-url" value="http://10.0.4.20/api" spellcheck="false" aria-label="BUSY Bar address" />
+              <button id="connect" class="accent-button" type="button">Connect</button>
+            </div>
+            <p id="device-result" class="field-note">USB is ready at 10.0.4.20. Wi-Fi works with the bar's LAN address.</p>
+          </section>
+
+          <aside class="behavior-card">
+            <span class="eyebrow">GOOD HOUSEGUEST</span>
+            <h2>It takes over only when useful.</h2>
+            <ul>
+              <li><i class="signal urgent"></i><span><b>Urgent wins</b><small>Calls, alarms, and nearby meetings.</small></span></li>
+              <li><i class="signal active"></i><span><b>Live stays visible</b><small>Focus sessions, downloads, and music.</small></span></li>
+              <li><i class="signal quiet-signal"></i><span><b>Idle means clock</b><small>The extension releases the display.</small></span></li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="feature-grid">
+          <section id="alarm-card" class="settings-section feature-card">
+          <div class="section-title">
+            <div><small>GIANT BUTTON SNOOZE</small><h2>Alarm clock</h2></div>
+            <label class="switch alarm-switch" title="Arm daily alarm"><input id="alarm-enabled" type="checkbox" role="switch"><i></i></label>
+          </div>
+          <div class="alarm-controls">
+            <label>Wake-up time<input id="alarm-time" type="time" value="07:00" /></label>
+            <button id="test-alarm" type="button">Test</button>
+          </div>
+          <p id="alarm-note" class="alarm-note">Start/Stop snoozes 9 minutes · Back dismisses</p>
+          <button class="feature-disabled" data-open-module="alarm" type="button" hidden>Enable Alarm module</button>
+          </section>
+
+          <section id="focus-card" class="settings-section feature-card">
+          <div class="section-title"><div><small>ROTARY CONTROL</small><h2>Focus timer</h2></div><span id="focus-state" class="violet-chip">READY</span></div>
+          <div class="focus-grid">
+            <label>Focus<input id="focus-minutes" type="number" min="5" max="120" step="5" value="25" /><span>min</span></label>
+            <label>Break<input id="break-minutes" type="number" min="1" max="60" step="1" value="5" /><span>min</span></label>
+          </div>
+          <div class="focus-actions">
+            <button data-focus="start" type="button">Start</button>
+            <button data-focus="pause" type="button">Pause</button>
+            <button data-focus="reset" type="button">Reset</button>
+            <button data-focus="skip" type="button">Skip</button>
+          </div>
+          <button class="feature-disabled" data-open-module="pomodoro" type="button" hidden>Enable Focus module</button>
+          </section>
+        </div>
+      </div>
+
+      <div class="settings-panel" data-panel="modules" hidden>
+        <section class="module-overview">
+          <div><small>YOUR BUDDIES</small><h2>Choose what reaches the bar.</h2></div>
+          <span id="enabled-count" class="count-chip">0 ON</span>
+          <p>Start small. Each connected app asks for access only when you switch it on, and everything stays between Chrome and your BUSY Bar.</p>
+        </section>
+
+        <div class="module-columns">
+          <section class="settings-section module-group">
+            <div class="module-group-title"><span>BUILT IN</span><small>Ready inside Chrome</small></div>
+            <div id="core-modules" class="modules"></div>
+          </section>
+
+          <section class="settings-section module-group">
+            <div class="module-group-title"><span>WEB APPS</span><small>Works while the web app is open</small></div>
+            <div id="connected-modules" class="modules"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="settings-panel" data-panel="studio" hidden>
+        <section class="studio-card settings-section">
+          <div class="section-title"><div><small>LIVE DEVICE</small><h2>Scene gallery</h2></div><span class="violet-chip">PREVIEW</span></div>
+          <p class="studio-note">Send any real production scene to the attached bar. Preview mode ends cleanly and returns the normal clock.</p>
+          <div id="previews" class="preview-grid"></div>
+          <button id="end-preview" class="end-preview" type="button">Return to clock</button>
+        </section>
+      </div>
+
+        <footer><b>BUSY Bar Browser Buddy</b><span>Local-first · no analytics · settings stay in Chrome · <span id="extension-version">development</span></span></footer>
+      </main>
+    </div>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>
