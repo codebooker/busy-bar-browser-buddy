@@ -1,0 +1,28 @@
+name: Test extension
+
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Validate JavaScript syntax
+        run: |
+          node --check service-worker.js
+          node --check content.js
+          node --check web-adapter.js
+          node --check popup.js
+          node --check settings.js
+      - name: Validate manifest
+        run: node -e 'JSON.parse(require("node:fs").readFileSync("manifest.json", "utf8"))'

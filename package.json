@@ -1,0 +1,22 @@
+{
+  "name": "busybar-browser-buddy",
+  "version": "0.5.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "A friendly, local-first browser companion for BUSY Bar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codebooker/busy-bar-browser-buddy.git"
+  },
+  "homepage": "https://github.com/codebooker/busy-bar-browser-buddy#readme",
+  "bugs": "https://github.com/codebooker/busy-bar-browser-buddy/issues",
+  "scripts": {
+    "test": "node --test",
+    "qa:ui": "node qa/ui-server.mjs",
+    "package": "node scripts/package-release.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "AGPL-3.0-only"
+}

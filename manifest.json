@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "BUSY Bar Browser Buddy",
+  "version": "0.5.0",
+  "description": "The friendly browser companion for BUSY Bar: calls, meetings, messages, downloads, music, focus, and alarms.",
+  "homepage_url": "https://github.com/codebooker/busy-bar-browser-buddy",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "alarms", "scripting"],
+  "optional_permissions": ["downloads"],
+  "host_permissions": [
+    "https://teams.microsoft.com/*",
+    "https://teams.cloud.microsoft/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "BUSY Bar Browser Buddy",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
