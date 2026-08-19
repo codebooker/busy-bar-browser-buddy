@@ -92,6 +92,51 @@ test("keeps all Teams text lanes inside both physical displays", () => {
         right = element.x;
       }
       assert.ok(left >= 0 && right <= limit, `${scene.kind}/${element.id} exceeds ${element.display}: ${element.text}`);
+      assertVerticalBounds(scene, element);
     }
   }
 });
+
+test("keeps Teams timer, detail, rail, and footer lanes separated", () => {
+  const live = buildTeamsScene(state({ callState: "active", callerName: "Christopher Martinez", durationSeconds: 754 }));
+  assertOrdered(live, "front-caller", "front-timer");
+  assertOrdered(live, "back-detail", "back-rail");
+  assertOrdered(live, "back-rail", "back-bottom-left");
+
+  for (const teams of [
+    { callState: "active", isMuted: true, durationSeconds: 754 },
+    { callState: "active", isSharing: true, durationSeconds: 754 },
+  ]) {
+    const scene = buildTeamsScene(state(teams));
+    assertOrdered(scene, "back-detail", "back-rail");
+    assertOrdered(scene, "back-rail", "back-bottom-left");
+  }
+});
+
+const FONT_HEIGHTS = { tiny: 6, small: 9, normal: 11, condensed: 11, extra_large: 14 };
+
+function verticalBox(element) {
+  const height = element.type === "text" ? FONT_HEIGHTS[element.font] : element.height;
+  const align = element.align || "top_left";
+  const top = align === "center" || align.startsWith("mid_")
+    ? element.y - Math.round(height / 2)
+    : align.startsWith("bottom_")
+      ? element.y - height
+      : element.y;
+  return { top, bottom: top + height };
+}
+
+function assertVerticalBounds(scene, element) {
+  const { top, bottom } = verticalBox(element);
+  const limit = element.display === "front" ? 16 : 80;
+  assert.ok(top >= 0 && bottom <= limit, `${scene.kind}/${element.id} exceeds ${element.display} vertically`);
+}
+
+function assertOrdered(scene, firstId, secondId) {
+  const first = scene.request.elements.find((element) => element.id === firstId);
+  const second = scene.request.elements.find((element) => element.id === secondId);
+  assert.ok(first && second, `${scene.kind} is missing ${firstId} or ${secondId}`);
+  const a = verticalBox(first);
+  const b = verticalBox(second);
+  assert.ok(a.bottom <= b.top, `${scene.kind}/${firstId} overlaps ${secondId}`);
+}

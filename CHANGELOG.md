@@ -5,7 +5,9 @@
 - Renamed the product to BUSY Bar Browser Buddy and added a new BB icon system.
 - Rebuilt Settings as a responsive consumer control center with Home, Apps, and Scenes pages.
 - Kept the native clock as the idle state and made the priority behavior understandable in-product.
-- Verified every production front-display scene in the BUSY Bar Emulator at the real 72×16 resolution.
+- Verified every production scene and stress-state variant in the BUSY Bar Emulator at the real 72×16 and 160×80 resolutions.
+- Rebuilt the front timer lanes to prevent clipped glyphs and separated Teams and media OLED footers from rails, progress bars, and time labels.
+- Added vertical display-bound and lane-overlap regression tests plus long-content, empty, failed, paused, armed, and closed-app QA fixtures.
 - Added a compatibility cleanup for overlays left by older Browser Hub and Teams Bridge builds.
 - Made the top LEDs red only when a Teams microphone is live, including while sharing.
 - Preserved transactional module toggles and optional-permission rollback.

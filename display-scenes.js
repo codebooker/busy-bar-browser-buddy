@@ -84,8 +84,8 @@ function callScene(teams, kind, now) {
   const elements = [
     rectangle("front-bg", "front", 0, 0, 72, 16, COLORS.teamsNavy),
     gradientRectangle("front-accent", "front", 0, 0, 4, 16, ["#F04A68FF", "#8B2038FF"]),
-    scrollingLabel("front-caller", "front", caller, 9, 2, COLORS.mutedText, "tiny", "top_left", 61),
-    label("front-timer", "front", clock, 9, 8, COLORS.white, "small", "top_left"),
+    scrollingLabel("front-caller", "front", caller, 9, 1, COLORS.mutedText, "tiny", "top_left", 61),
+    label("front-timer", "front", clock, 9, 7, COLORS.white, "small", "top_left"),
     ...baseElements({
       backTop: "IN CALL",
       backClock: clock,
@@ -140,9 +140,9 @@ function baseElements(options) {
     rectangle("back-main-bg", "back", 20, 23, 120, 36, backMainBackground),
     label("back-main", "back", options.backMain || "TEAMS", 80, 41, options.backMainColor || COLORS.white, "extra_large", "center", options.backMainWidth),
     label("back-detail", "back", options.backDetail || " ", 80, 64, COLORS.white, "small", "center"),
-    label("back-bottom-left", "back", options.backBottomLeft || "CAM OFF", 4, 75, COLORS.white, "tiny", "bottom_left"),
-    label("back-bottom-right", "back", options.backBottomRight || "BUSY BAR", 156, 75, COLORS.white, "tiny", "bottom_right"),
-    rectangle("back-rail", "back", 20, 70, 120, 2, options.backRail || COLORS.dim),
+    label("back-bottom-left", "back", options.backBottomLeft || "CAM OFF", 4, 78, COLORS.white, "tiny", "bottom_left"),
+    label("back-bottom-right", "back", options.backBottomRight || "BUSY BAR", 156, 78, COLORS.white, "tiny", "bottom_right"),
+    rectangle("back-rail", "back", 20, 70, 120, 1, options.backRail || COLORS.dim),
   ];
 }
 
